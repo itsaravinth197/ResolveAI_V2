@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; }
+  body { @apply bg-surface text-ink font-sans text-[14px] leading-relaxed; }
+  h1, h2, h3 { @apply tracking-tight; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+}
+@layer components {
+  .input { @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20; }
+  .label { @apply mb-1 block text-xs font-medium text-slate-600; }
+  .card { @apply rounded-lg border border-line bg-white; }
+  .th { @apply px-4 py-2 text-left text-xs font-medium text-slate-500; }
+  .td { @apply px-4 py-3 align-top; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.react-flow__attribution { display: none; }
+
+/* ------------------------------------------------------------------ dark theme
+   Remaps the surfaces, borders and text utilities used across the app. Applied via <html class="dark">. */
+.dark { color-scheme: dark; }
+.dark body { background-color: #0B1220; color: #E2E8F0; }
+.dark .bg-surface, .dark .bg-slate-50 { background-color: #0E1729; }
+.dark .bg-white, .dark .card { background-color: #111C30; }
+.dark .bg-slate-100 { background-color: #1A2740; }
+.dark .border-line, .dark .border-slate-200, .dark .border-slate-300, .dark .divide-line > * + * { border-color: #22314D; }
+.dark .text-ink, .dark .text-slate-900, .dark .text-slate-800, .dark .text-slate-700 { color: #E2E8F0; }
+.dark .text-slate-600 { color: #B6C2D4; }
+.dark .text-slate-500 { color: #93A1B8; }
+.dark .text-slate-400 { color: #7C8AA3; }
+.dark .input { background-color: #0E1729; border-color: #2A3A5A; color: #E2E8F0; }
+.dark .hover\:bg-slate-50:hover, .dark .hover\:bg-slate-100:hover { background-color: #1A2740; }
+.dark .bg-amber-50 { background-color: #2A2111; } .dark .border-amber-200 { border-color: #5A4314; } .dark .text-amber-900 { color: #F5D78E; }
+.dark .bg-violet-50 { background-color: #221A3A; } .dark .border-violet-200, .dark .border-violet-300 { border-color: #4C3D80; } .dark .text-violet-900 { color: #D9CCFF; }
+.dark .bg-red-50 { background-color: #2B1518; } .dark .border-red-200 { border-color: #6B2A30; } .dark .text-red-900 { color: #FECACA; }
+.dark .bg-emerald-50 { background-color: #10261F; } .dark .border-emerald-200 { border-color: #1F5C47; } .dark .text-emerald-900 { color: #A7F3D0; }
+.dark .react-flow__background { background-color: #0E1729; }
+.dark .react-flow__controls-button { background: #111C30; border-color: #22314D; fill: #E2E8F0; }
+.dark .recharts-default-tooltip { background-color: #111C30 !important; border-color: #22314D !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }

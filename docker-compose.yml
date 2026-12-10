@@ -1,0 +1,21 @@
+# Local demo: docker compose up --build   ->  http://localhost:8000
+# Copy .env.example to .env first and set RESOLVEAI_SECRET_KEY and RESOLVEAI_DEMO_PASSWORD.
+services:
+  resolveai:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      RESOLVEAI_DATA_DIR: /app/data
+      CORS_ORIGINS: http://localhost:8000
+      RESOLVEAI_ENV: ${RESOLVEAI_ENV:-development}
+      RESOLVEAI_DEMO_MODE: ${RESOLVEAI_DEMO_MODE:-true}
+    volumes:
+      - resolveai-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  resolveai-data:

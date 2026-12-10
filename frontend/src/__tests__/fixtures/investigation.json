@@ -1,0 +1,352 @@
+{
+ "explainability": {
+  "consistency": {
+   "agent": "Evidence Consistency Agent",
+   "confidence": "low",
+   "confidence_basis": "inconclusive stance or high-severity missing evidence. Rule-derived label, not a probability.",
+   "discoveries": [
+    {
+     "kind": "concern",
+     "severity": "high",
+     "title": "Customer denies receipt, courier says delivered, no recipient proof"
+    },
+    {
+     "kind": "concern",
+     "severity": "medium",
+     "title": "Document references a different order"
+    },
+    {
+     "kind": "concern",
+     "severity": "medium",
+     "title": "Document cites a transaction not in gateway records"
+    },
+    {
+     "kind": "concern",
+     "severity": "medium",
+     "title": "Invoice amount differs from order value"
+    }
+   ],
+   "duration_ms": 0.05,
+   "evidence_examined": [
+    "CLAIM:C1",
+    "DEL:AWB-77120",
+    "DOC:DOC-9634B7D8"
+   ],
+   "executed": true,
+   "human_review_required": true,
+   "inputs": "customer and seller statements, every other agent's facts, photographs, serial numbers",
+   "missing": [],
+   "reasoning": "4 contradiction(s) remain unresolved.",
+   "reused": false,
+   "rules_applied": [
+    {
+     "detail": "4",
+     "result": "flag",
+     "rule": "Contradictions found"
+    },
+    {
+     "detail": "4",
+     "result": "flag",
+     "rule": "Unresolved"
+    },
+    {
+     "detail": "2 claims, 2 links",
+     "result": "pass",
+     "rule": "Claims mapped to evidence"
+    }
+   ],
+   "stance": "inconclusive"
+  },
+  "coordinator": {
+   "agent": "Investigation Coordinator",
+   "confidence": "low",
+   "confidence_basis": "Lowered by unresolved contradictions and open evidence requests. Rule-derived label, not a probability.",
+   "discoveries": [],
+   "duration_ms": 0,
+   "evidence_examined": [],
+   "executed": true,
+   "human_review_required": true,
+   "inputs": "all specialist outputs",
+   "missing": [
+    {
+     "code": "delivery_otp",
+     "why": "An OTP entered by the recipient is recipient-level proof that the parcel reached the person who placed the order. A 'delivered' scan alone only shows what the courier agent recorded. Delivered scan without OTP."
+    },
+    {
+     "code": "recipient_signature",
+     "why": "A signature ties the hand-over to a named recipient and lets the customer's identity claim be checked. No signature recorded."
+    },
+    {
+     "code": "delivery_photo",
+     "why": "A geotagged or timestamped photo at the drop point shows where the parcel was left and can be compared with the shipping address. No hand-over photograph."
+    },
+    {
+     "code": "courier_report",
+     "why": "A formal courier investigation resolves a 'delivered' scan that the customer disputes, including GPS trail and agent statement. Delivery is disputed and unsupported by proof."
+    }
+   ],
+   "reasoning": "Applies per-dispute-type decision rules to structured findings.",
+   "reused": false,
+   "rules_applied": [],
+   "unresolved_questions": [
+    "Customer denies receipt, courier says delivered, no recipient proof",
+    "Document references a different order",
+    "Document cites a transaction not in gateway records",
+    "Invoice amount differs from order value",
+    "Delivery OTP confirmation not yet supplied",
+    "Recipient signature not yet supplied",
+    "Delivery photograph not yet supplied",
+    "Courier investigation report not yet supplied"
+   ]
+  },
+  "fulfilment": {
+   "agent": "Fulfilment Verification Agent",
+   "confidence": "low",
+   "confidence_basis": "inconclusive stance or high-severity missing evidence. Rule-derived label, not a probability.",
+   "discoveries": [
+    {
+     "kind": "verified",
+     "severity": "low",
+     "title": "Delivery address matches"
+    },
+    {
+     "kind": "concern",
+     "severity": "high",
+     "title": "Marked delivered but no recipient-level proof"
+    }
+   ],
+   "duration_ms": 0,
+   "evidence_examined": [
+    "DEL:AWB-77120"
+   ],
+   "executed": false,
+   "human_review_required": true,
+   "inputs": "delivery record, courier scans, proof-of-delivery flags, courier reports, dispatch proof",
+   "missing": [
+    {
+     "code": "delivery_otp",
+     "why": "Delivered scan without OTP."
+    },
+    {
+     "code": "recipient_signature",
+     "why": "No signature recorded."
+    },
+    {
+     "code": "delivery_photo",
+     "why": "No hand-over photograph."
+    },
+    {
+     "code": "courier_report",
+     "why": "Delivery is disputed and unsupported by proof."
+    }
+   ],
+   "reasoning": "Delivered scan exists but nothing proves who received the parcel.",
+   "reused": true,
+   "rules_applied": [
+    {
+     "detail": "delivered",
+     "result": "pass",
+     "rule": "Delivery record present"
+    },
+    {
+     "detail": "2026-11-11T10:15:00",
+     "result": "pass",
+     "rule": "Dispatch evidenced"
+    },
+    {
+     "detail": "none",
+     "result": "fail",
+     "rule": "Recipient-level proof"
+    },
+    {
+     "detail": "Anna Nagar, Chennai 600040",
+     "result": "pass",
+     "rule": "Address consistent"
+    },
+    {
+     "detail": "0",
+     "result": "pass",
+     "rule": "Timeline anomalies"
+    }
+   ],
+   "stance": "inconclusive"
+  },
+  "payment": {
+   "agent": "Payment Verification Agent",
+   "confidence": "high",
+   "confidence_basis": "all checks passed and nothing is missing. Rule-derived label, not a probability.",
+   "discoveries": [
+    {
+     "kind": "verified",
+     "severity": "low",
+     "title": "Payment verified by gateway"
+    }
+   ],
+   "duration_ms": 0.03,
+   "evidence_examined": [
+    "PAY:TXN-90311"
+   ],
+   "executed": true,
+   "human_review_required": true,
+   "inputs": "gateway payment records, settlement IDs, reversals",
+   "missing": [],
+   "reasoning": "Payment is verified and not itself in dispute.",
+   "reused": false,
+   "rules_applied": [
+    {
+     "detail": "1 record(s)",
+     "result": "pass",
+     "rule": "Payment record present"
+    },
+    {
+     "detail": "\u20b945,000",
+     "result": "pass",
+     "rule": "Gateway-confirmed success"
+    },
+    {
+     "detail": "none",
+     "result": "pass",
+     "rule": "Duplicate charge detected"
+    },
+    {
+     "detail": "distinct or n/a",
+     "result": "pass",
+     "rule": "Settlement IDs distinct"
+    }
+   ],
+   "stance": "neutral"
+  },
+  "policy": {
+   "agent": "Policy Interpretation Agent",
+   "confidence": "low",
+   "confidence_basis": "inconclusive stance or high-severity missing evidence. Rule-derived label, not a probability.",
+   "discoveries": [
+    {
+     "kind": "verified",
+     "severity": "low",
+     "title": "Clause 1: met"
+    },
+    {
+     "kind": "concern",
+     "severity": "medium",
+     "title": "Clause 2: incomplete"
+    },
+    {
+     "kind": "verified",
+     "severity": "low",
+     "title": "Clause 4: met"
+    }
+   ],
+   "duration_ms": 0,
+   "evidence_examined": [
+    "POL:1",
+    "POL:2",
+    "POL:4"
+   ],
+   "executed": false,
+   "human_review_required": true,
+   "inputs": "policy text (case + uploaded policy documents), dates, delivery proof, photographs",
+   "missing": [],
+   "reasoning": "Policy evaluation is 'incomplete'.",
+   "reused": true,
+   "rules_applied": [
+    {
+     "detail": "4 clause(s)",
+     "result": "pass",
+     "rule": "Policy parsed"
+    },
+    {
+     "detail": "1, 2, 4",
+     "result": "pass",
+     "rule": "Relevant clauses"
+    },
+    {
+     "detail": "none",
+     "result": "pass",
+     "rule": "Conflicts"
+    },
+    {
+     "detail": "incomplete",
+     "result": "info",
+     "rule": "Eligibility"
+    }
+   ],
+   "stance": "inconclusive"
+  }
+ },
+ "document_analysis": {
+  "conflicts": [
+   {
+    "code": "tracking_mismatch",
+    "detail": "invoice.txt shows AWB-11111; the delivery record shows AWB-77120.",
+    "id": "DC-1",
+    "severity": "high",
+    "sources": [
+     {
+      "document_id": "DOC-9634B7D8",
+      "filename": "invoice.txt",
+      "line": 5,
+      "page": 1,
+      "snippet": "Courier AWB-11111"
+     }
+    ],
+    "title": "Tracking number differs"
+   },
+   {
+    "code": "amount_mismatch",
+    "detail": "statement.txt lists \u20b952,000; the order is \u20b945,000.",
+    "id": "DC-2",
+    "severity": "high",
+    "sources": [
+     {
+      "document_id": "DOC-73686572",
+      "filename": "statement.txt",
+      "line": 1,
+      "page": 1,
+      "snippet": "Bank statement debit \u20b952,000 UPI"
+     }
+    ],
+    "title": "No amount in the statement matches the order or payments"
+   },
+   {
+    "code": "cross_document_amount",
+    "detail": "invoice.txt amounts [54000.0] share no value with statement.txt amounts [52000.0].",
+    "id": "DC-3",
+    "severity": "high",
+    "sources": [
+     {
+      "document_id": "DOC-9634B7D8",
+      "filename": "invoice.txt",
+      "line": 3,
+      "page": 1,
+      "snippet": "Total \u20b954,000"
+     },
+     {
+      "document_id": "DOC-73686572",
+      "filename": "statement.txt",
+      "line": 1,
+      "page": 1,
+      "snippet": "Bank statement debit \u20b952,000 UPI"
+     }
+    ],
+    "title": "Invoice and payment document disagree on amount"
+   }
+  ],
+  "documents": 2,
+  "duplicates": [],
+  "facts": 5,
+  "method": "Deterministic pattern extraction with page/line provenance. Conflicts compare document identifiers and amounts with the case record and with each other. Document-level conflicts are flagged for the reviewer; in this version they do not change the rule-based outcome.",
+  "missing": [
+   {
+    "kind": "delivery_proof",
+    "label": "Proof of delivery (OTP / signature / photo)",
+    "reason": "Commonly needed for a 'not delivered' dispute; none uploaded or recorded."
+   },
+   {
+    "kind": "courier_report",
+    "label": "Courier investigation report",
+    "reason": "Commonly needed for a 'not delivered' dispute; none uploaded or recorded."
+   }
+  ]
+ }
+}
